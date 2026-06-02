@@ -26,7 +26,7 @@ export default function StudentDetail() {
   const params = useParams();
   const id = params.id as string;
   const [, setLocation] = useLocation();
-  const { students, deleteStudent } = useStudents();
+  const { students, loading, deleteStudent } = useStudents();
   const { addPayment, getStudentPayments } = usePayments();
   const { toast } = useToast();
   
@@ -34,6 +34,14 @@ export default function StudentDetail() {
 
   const student = students.find((s) => s.id === id);
   const payments = getStudentPayments(id);
+
+  if (loading) {
+    return (
+      <div className="max-w-4xl mx-auto py-12 px-6 text-center text-muted-foreground">
+        Loading student...
+      </div>
+    );
+  }
 
   if (!student) {
     return (
@@ -48,7 +56,9 @@ export default function StudentDetail() {
 
   const totalPaid = payments.reduce((sum, p) => sum + p.amount, 0);
   const balance = Math.max(0, student.totalCourseFee - totalPaid);
-  const progress = Math.min(100, (totalPaid / student.totalCourseFee) * 100);
+  const progress = student.totalCourseFee > 0
+    ? Math.min(100, (totalPaid / student.totalCourseFee) * 100)
+    : 0;
 
   let balanceColor = "text-red-600";
   if (balance <= 0) balanceColor = "text-green-600";

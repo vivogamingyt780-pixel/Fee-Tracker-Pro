@@ -23,7 +23,7 @@ const schema = z.object({
 export default function EditStudent() {
   const params = useParams();
   const id = params.id;
-  const { students, updateStudent } = useStudents();
+  const { students, loading, updateStudent } = useStudents();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
@@ -50,7 +50,10 @@ export default function EditStudent() {
         totalCourseFee: student.totalCourseFee,
       });
     }
-  }, [student, form]);
+    // form is intentionally excluded — its reference changes every render
+    // and including it would cause an infinite reset loop
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [student]);
 
   const onSubmit = (data: z.infer<typeof schema>) => {
     if (id) {
@@ -60,7 +63,24 @@ export default function EditStudent() {
     }
   };
 
-  if (!student) return <div className="p-8 text-center">Loading...</div>;
+  if (loading) {
+    return (
+      <div className="max-w-2xl mx-auto py-12 px-6 text-center text-muted-foreground">
+        Loading...
+      </div>
+    );
+  }
+
+  if (!student) {
+    return (
+      <div className="max-w-2xl mx-auto py-12 px-6 text-center">
+        <h2 className="text-2xl font-bold mb-4">Student not found</h2>
+        <Link href="/">
+          <Button variant="outline">Return to Dashboard</Button>
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-2xl mx-auto py-8 px-6 space-y-6">

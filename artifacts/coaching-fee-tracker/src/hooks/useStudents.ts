@@ -3,9 +3,11 @@ import { Student, getStudents, saveStudents, getPayments, savePayments } from "@
 
 export function useStudents() {
   const [students, setStudents] = useState<Student[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     setStudents(getStudents());
+    setLoading(false);
   }, []);
 
   const addStudent = (student: Omit<Student, "id" | "createdAt">) => {
@@ -37,6 +39,7 @@ export function useStudents() {
 
   return {
     students,
+    loading,
     addStudent,
     updateStudent,
     deleteStudent,

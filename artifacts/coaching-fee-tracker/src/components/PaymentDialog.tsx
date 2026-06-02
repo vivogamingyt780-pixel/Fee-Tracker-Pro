@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -23,15 +24,24 @@ export function PaymentDialog({ open, onOpenChange, onSubmit, maxAmount }: Payme
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
     defaultValues: {
-      amount: maxAmount || 0,
+      amount: undefined,
       date: new Date().toISOString().split("T")[0],
       notes: "",
     },
   });
 
+  useEffect(() => {
+    if (open) {
+      form.reset({
+        amount: maxAmount && maxAmount > 0 ? maxAmount : undefined,
+        date: new Date().toISOString().split("T")[0],
+        notes: "",
+      });
+    }
+  }, [open, maxAmount, form]);
+
   const handleSubmit = (data: z.infer<typeof schema>) => {
     onSubmit(data);
-    form.reset({ amount: 0, date: new Date().toISOString().split("T")[0], notes: "" });
     onOpenChange(false);
   };
 
@@ -41,7 +51,7 @@ export function PaymentDialog({ open, onOpenChange, onSubmit, maxAmount }: Payme
         <DialogHeader>
           <DialogTitle>Record Payment</DialogTitle>
         </DialogHeader>
-        
+
         <Form {...form}>
           <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
             <FormField
@@ -51,13 +61,19 @@ export function PaymentDialog({ open, onOpenChange, onSubmit, maxAmount }: Payme
                 <FormItem>
                   <FormLabel>Amount (₹)</FormLabel>
                   <FormControl>
-                    <Input type="number" {...field} data-testid="input-payment-amount" />
+                    <Input
+                      type="number"
+                      placeholder="Enter amount"
+                      {...field}
+                      value={field.value ?? ""}
+                      data-testid="input-payment-amount"
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-            
+
             <FormField
               control={form.control}
               name="date"
@@ -71,7 +87,7 @@ export function PaymentDialog({ open, onOpenChange, onSubmit, maxAmount }: Payme
                 </FormItem>
               )}
             />
-            
+
             <FormField
               control={form.control}
               name="notes"
@@ -85,7 +101,7 @@ export function PaymentDialog({ open, onOpenChange, onSubmit, maxAmount }: Payme
                 </FormItem>
               )}
             />
-            
+
             <DialogFooter className="pt-4">
               <Button type="button" variant="outline" onClick={() => onOpenChange(false)} data-testid="btn-cancel-payment">
                 Cancel

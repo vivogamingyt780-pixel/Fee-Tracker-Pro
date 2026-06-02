@@ -23,7 +23,7 @@ const schema = z.object({
 export default function EditStudent() {
   const params = useParams();
   const id = params.id;
-  const { students, loading, updateStudent } = useStudents();
+  const { students, updateStudent } = useStudents();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
@@ -62,14 +62,6 @@ export default function EditStudent() {
       setLocation(`/students/${id}`);
     }
   };
-
-  if (loading) {
-    return (
-      <div className="max-w-2xl mx-auto py-12 px-6 text-center text-muted-foreground">
-        Loading...
-      </div>
-    );
-  }
 
   if (!student) {
     return (

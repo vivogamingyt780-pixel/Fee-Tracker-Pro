@@ -31,7 +31,7 @@ export default function AddStudent() {
       parentName: "",
       mobileNumber: "",
       batchName: "",
-      totalCourseFee: 0,
+      totalCourseFee: "" as unknown as number,
     },
   });
 

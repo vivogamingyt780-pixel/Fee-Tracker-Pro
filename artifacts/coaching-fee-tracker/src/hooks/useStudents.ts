@@ -1,14 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Student, getStudents, saveStudents, getPayments, savePayments } from "@/lib/storage";
 
 export function useStudents() {
-  const [students, setStudents] = useState<Student[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    setStudents(getStudents());
-    setLoading(false);
-  }, []);
+  const [students, setStudents] = useState<Student[]>(() => getStudents());
 
   const addStudent = (student: Omit<Student, "id" | "createdAt">) => {
     const newStudent: Student = {
@@ -32,14 +26,12 @@ export function useStudents() {
     const updated = students.filter((s) => s.id !== id);
     setStudents(updated);
     saveStudents(updated);
-
     const payments = getPayments().filter((p) => p.studentId !== id);
     savePayments(payments);
   };
 
   return {
     students,
-    loading,
     addStudent,
     updateStudent,
     deleteStudent,

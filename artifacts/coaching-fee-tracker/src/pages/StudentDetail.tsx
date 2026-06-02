@@ -26,7 +26,7 @@ export default function StudentDetail() {
   const params = useParams();
   const id = params.id as string;
   const [, setLocation] = useLocation();
-  const { students, loading, deleteStudent } = useStudents();
+  const { students, deleteStudent } = useStudents();
   const { addPayment, getStudentPayments } = usePayments();
   const { toast } = useToast();
   
@@ -34,14 +34,6 @@ export default function StudentDetail() {
 
   const student = students.find((s) => s.id === id);
   const payments = getStudentPayments(id);
-
-  if (loading) {
-    return (
-      <div className="max-w-4xl mx-auto py-12 px-6 text-center text-muted-foreground">
-        Loading student...
-      </div>
-    );
-  }
 
   if (!student) {
     return (

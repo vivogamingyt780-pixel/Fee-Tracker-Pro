@@ -1,0 +1,24 @@
+# Netlify build configuration for Coaching Fee Tracker
+# This is a React + Vite SPA — pure frontend, no server required.
+
+[build]
+  # Run from the repo root so pnpm workspace can resolve shared packages
+  command = "pnpm install && pnpm --filter @workspace/coaching-fee-tracker run build"
+  publish = "artifacts/coaching-fee-tracker/dist/public"
+
+[build.environment]
+  # Node version — must match the workspace (Node 20+)
+  NODE_VERSION = "20"
+  # Tell Netlify which pnpm version to use (enables native pnpm support)
+  PNPM_VERSION = "9"
+  # Vite base path — "/" for Netlify (the Replit workflow sets this automatically)
+  BASE_PATH = "/"
+  # Suppress the PORT requirement — it is only needed for the local dev server
+  PORT = "3000"
+
+# SPA redirect: send every URL to index.html so React Router (wouter) handles routing.
+# Without this, refreshing /students/abc123 returns a 404 from Netlify's CDN.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

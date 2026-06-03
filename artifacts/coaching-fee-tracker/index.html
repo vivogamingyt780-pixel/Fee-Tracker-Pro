@@ -13,6 +13,16 @@
     <meta name="twitter:title" content="Coaching Fee Tracker" />
     <meta name="twitter:description" content="Coaching Fee Tracker — built on Replit. Update this description to reflect the app." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M4ZDV1B4VP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // send_page_view: false — page views are tracked manually per-route
+      // by usePageTracking() so SPA navigations are never double-counted.
+      gtag('config', 'G-M4ZDV1B4VP', { send_page_view: false });
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">

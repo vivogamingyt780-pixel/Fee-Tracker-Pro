@@ -8,10 +8,12 @@ import AddStudent from "@/pages/AddStudent";
 import EditStudent from "@/pages/EditStudent";
 import StudentDetail from "@/pages/StudentDetail";
 import { Navbar } from "@/components/Navbar";
+import { usePageTracking } from "@/hooks/usePageTracking";
 
 const queryClient = new QueryClient();
 
 function Router() {
+  usePageTracking();
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
